@@ -10,3 +10,5 @@ body:not(.one-bar) .bar-only,.one-bar .piece-only{display:none}.one-bar .fieldpa
 .written-score #scorestrip{width:fit-content;max-width:100%;margin-inline:auto}
 .written-score #notation{max-width:100%;width:auto;max-height:235px;height:auto;object-fit:contain}
 .written-score #highlight{width:12px;transform:translateX(-50%);background:rgba(40,130,200,.22);border-left:0}
+
+.practice-footer{flex-wrap:wrap}
