@@ -60,7 +60,7 @@ final class PianoCoach: NSObject, NSApplicationDelegate, WKNavigationDelegate, W
             edit.addItem(withTitle: label, action: Selector(action), keyEquivalent: key)
         }
         let practice = menu("Practice")
-        for (label, path, key) in [("Profile","profile","1"),("Learning Path","learn","2"),("Repertoire","perform","3"),("Practice History","progress","4")] {
+        for (label, path, key) in [("Profile","profile","1"),("Learning Path","learn","2"),("Repertoire","perform","3"),("Practice History","progress","4"),("Next Practice","next","5")] {
             let item = practice.addItem(withTitle: label, action: #selector(go(_:)), keyEquivalent: key)
             item.representedObject = path
             item.target = self
@@ -99,7 +99,11 @@ final class PianoCoach: NSObject, NSApplicationDelegate, WKNavigationDelegate, W
                     if response.statusCode == 200, let data = data,
                        let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
                        json["app"] as? String == "piano-coach", json["protocol"] as? Int == 1 {
-                        self.load("profile")
+                        if (json["features"] as? [String])?.contains("next-practice") == true {
+                            self.load("profile")
+                        } else {
+                            self.problem("An older Piano Coach service is running. Quit the older app or restart the updated source service, then reopen Piano Coach.")
+                        }
                     } else {
                         self.problem("A different service is using the coach’s local port. Close it before opening Piano Coach.")
                     }

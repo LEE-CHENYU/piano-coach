@@ -38,6 +38,10 @@ assets.update({
     "/assets/vexflow.js": ("assets/vexflow.js", "text/javascript"),
 })
 profile_assets = {
+    "/plan-summary.js": ("plan-summary.js","text/javascript"),
+    "/next": ("next.html","text/html; charset=utf-8"),
+    "/next.js": ("next.js","text/javascript"),
+    "/next.css": ("next.css","text/css"),
     "/profile": ("profile.html", "text/html; charset=utf-8"),
     "/profile.js": ("profile.js", "text/javascript"),
     "/profile.css": ("profile.css", "text/css"),
@@ -157,7 +161,7 @@ class Handler(BaseHTTPRequestHandler):
         path=urlsplit(self.path).path
         if path in ("/coach-health", "/profile/baseline.json", "/assets/repertoire/catalog.json"):
             if not self.local():return self.send_error(404)
-            if path == "/coach-health":data = {"app": "piano-coach", "protocol": 1}
+            if path == "/coach-health":data = {"app": "piano-coach", "protocol": 1, "features": ["next-practice"]}
             elif path == "/profile/baseline.json":data = read_profile()
             else:data = list(REPERTOIRE.values())
             return self.respond(json.dumps(data).encode(), "application/json")

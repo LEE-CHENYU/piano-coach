@@ -6,6 +6,7 @@ from urllib.parse import parse_qs,urlsplit
 import practice_history as h
 
 from coach_library import read_profile
+import next_practice
 
 _baseline=read_profile()
 
@@ -41,6 +42,7 @@ def get(handler):
     path=parsed.path
     def send(data):
         handler.respond(json.dumps(data,separators=(',',':')).encode(),'application/json')
+    if path=='/history-next':return send(next_practice.plan(parse_qs(parsed.query).get('run',[None])[0]))
     if path=='/history-profile':return send(profile_attempts())
     if path=='/history-data':return send(h.history())
     query=parse_qs(parsed.query)

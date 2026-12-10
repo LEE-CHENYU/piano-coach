@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Next practice · Piano Coach</title><link rel="stylesheet" href="/lesson.css"><link rel="stylesheet" href="/profile.css"><link rel="stylesheet" href="/next.css"><script defer src="/assets/vexflow.js"></script></head>
+<body><main class="profile next"><header class="mast"><span class="brand"><i aria-hidden="true"></i>Piano coach</span><nav aria-label="Piano coach"><a href="/profile">Profile</a><a href="/next" aria-current="page">Next practice</a><a href="/progress" data-log-status>Practice history</a><a href="/learn">Learning path</a></nav></header>
+<section class="introduction"><div><h1>Next practice</h1><p>Begin with one take from the score. Review it before you drill.</p></div></section>
+<div class="desk"><section class="check"><div class="pieces" role="group" aria-label="Choose a check"><button data-test="reading" aria-pressed="true">Reading</button><button data-test="retention" aria-pressed="false">Retention</button><button data-test="coordination" aria-pressed="false">Coordination</button></div>
+<div class="task-heading"><h2 id="task">Staff reading</h2><p id="instructions"></p></div><div id="score-sheet" aria-label="Score for the selected check"></div>
+<div class="settings"><label><input type="checkbox" id="cold"> I’m doing this check before drills today</label><label id="click-setting" hidden><input type="checkbox" id="click" checked> Hear a 36 BPM click</label></div>
+<div class="take-bar"><button type="button" class="primary" id="start" disabled>Start check</button><button type="button" id="finish" hidden>Finish &amp; review</button><span id="device" role="status">Checking piano…</span></div>
+<p id="run-status" role="status"></p>
+<section id="review" hidden><h3>Take review</h3><p id="review-text"></p><p id="prior"></p><a id="take-replay" hidden>Replay this moment</a></section>
+<details id="reference" hidden><summary>Previous guided attempts</summary><p id="reference-text"></p><a id="reference-replay" hidden>Replay the bar 1 chord change</a></details>
+</section><aside><h2>Your practice plan</h2><p class="plan-note">Based on your saved takes. Recheck the plan after playing.</p>
+<div id="cards" aria-live="polite"></div><button type="button" id="refresh">Refresh plan</button></aside></div>
+<footer><span>Checks and camera clips are saved on this Mac.</span><a href="/profile">Practice profile</a></footer></main>
+<script type="module" src="/next.js"></script></body></html>

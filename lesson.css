@@ -12,3 +12,5 @@
 .gesture-card{border-left:2px solid var(--blue);padding:2px 0 2px 14px;margin-bottom:22px}.lesson .gesture-card{margin:20px 0 0}
 .gesture-card h2{font-size:14px;font-weight:600;margin:0}.gesture-card p,.align-wrap .live-cue{font-size:16px;line-height:1.45;margin:7px 0 10px;color:var(--ink)}
 .gesture-card button{font-size:12px;padding:5px 9px}.gesture-card[hidden],.align-wrap .live-cue:empty{display:none}
+
+practice-plan-summary{display:block}practice-plan-summary[hidden]{display:none}practice-plan-summary li{margin:8px 0}practice-plan-summary a{color:inherit}

@@ -20,6 +20,14 @@ The app includes its own Python and USB MIDI service. It starts that service on 
 
 The default MIDI input is an Alesis Recital Pro. To select another device when starting from Terminal, set PIANO_MIDI_DEVICE to part of its CoreMIDI port name. The variable applies to the process running the local service. Quit an existing coach service before changing its input.
 
+## Next practice
+
+Open **Practice → Next Practice** (⌘5), or choose **Start next practice** on your profile. The page offers three unprompted MIDI checks. Read a single landmark and a fresh four-note phrase, play the right hand of Sarabande bars 1–2, or play the pickup and first three full bars of Für Elise with both hands at quarter note = 36. Select **Finish & review** even if you stop mid-passage. Camera moments are available when a clear archived frame is close to the relevant attack.
+
+The local scorer aligns the keys you played with the attempted prefix of the score. For the repertoire checks, it groups distinct pitches within 120 ms as a chord. Its continuous opening count ends at the first pitch error, stop, or timing break. For the coordination check a timing break is an inter-onset deviation greater than the larger of 180 ms and 35% of the written interval. These are coaching tolerances for note attacks. The opening count does not assess pedal, note release or fingering. A signal or page interruption disqualifies the take. A next-day comparison requires a valid first played check of that type on each date, marked before drills, with no earlier recorded practice of that piece that day.
+
+The plan suggests a passage to repair, one to extend and one to retest. It draws on complete, gap-free bar attempts and recent scored checks. The learning path and repertoire pages also show the plan after a take is saved. The tests cover octave slips, chord timing, stopping early, signal loss, first-take eligibility and cross-day comparisons.
+
 ## Camera and recordings
 
 Optional Camo support supplies hand observations and camera recordings. Install Camo Studio, select the camera in Camo, and make ffmpeg available on PATH. In the source checkout, install the camera dependencies in Python 3.11, then run the two helpers in separate terminals. Start the camera service first. The desktop app can run alongside them.
