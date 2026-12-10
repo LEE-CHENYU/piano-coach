@@ -85,6 +85,13 @@ Use the four-bar *Ave Maria* study as a worked example. Its catalog entry names 
 
 ## Camera and data
 
+<p>
+  <a href="docs/home-piano-setup.jpg"><img src="docs/home-piano-setup.jpg" width="237" alt="Alesis digital piano on an X-stand, with a phone mounted above the middle keys"></a>
+  <a href="docs/phone-mount-on-piano.jpg"><img src="docs/phone-mount-on-piano.jpg" width="420" alt="Close-up of the phone held horizontally on a small tripod above the keyboard"></a>
+</p>
+
+The photos show one home setup. The phone sits in landscape orientation above the middle keys. In the camera preview, check that your fingertips and the keys you plan to play stay in the frame.
+
 MIDI supplies the notes and their timing. For an optional overhead view and end-of-take hand observations, install Camo Studio, select the camera in Camo, and make `ffmpeg` available on your PATH. With the source environment above, run these in one terminal from the checkout.
 
 ```sh
