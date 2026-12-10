@@ -97,4 +97,7 @@ CATALOG = [
     ('moonlight','Moonlight Sonata','Ludwig van Beethoven','C-sharp minor · Op. 27 No. 2','Complete first movement','2/2','4s',52,
      [(1,'Introduction'),(5,'Melody enters'),(23,'Middle section'),(42,'Return'),(60,'Closing passage')],
      'https://github.com/DCMLab/beethoven_piano_sonatas/blob/main/MS3/14-1.mscx'),
+    ('chopin-prelude-e-minor','Prelude in E minor','Frédéric Chopin','E minor · Op. 28 No. 4','Pickup and 25 bars','2/2','1s',48,
+     [(1,'Pickup'),(2,'Opening phrase'),(10,'Melody unfolds'),(14,'Opening returns'),(17,'Stretto'),(24,'Closing cadence')],
+     'https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=921'),
 ]

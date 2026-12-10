@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play it two ways · Piano Coach</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/lesson.css"><link rel="stylesheet" href="/profile.css"><link rel="stylesheet" href="/voicing.css"></head>
+<body><main class="profile voicing">
+<header class="mast"><span class="brand"><i aria-hidden="true"></i>Piano coach</span><nav aria-label="Piano coach"><a href="/profile">Profile</a><a href="/perform/sarabande#one-bar/1/both">Sarabande</a><a data-log-status href="/progress">Practice history</a></nav></header>
+<section class="introduction"><div><p>Handel · Sarabande · Opening two chords</p><h1>Play it two ways</h1></div></section>
+<div class="voicing-grid"><section aria-labelledby="task">
+<h2 id="task">Bring out the melody</h2><p id="instruction">Let the high F sing above both chords. Play the other notes gently.</p>
+<div id="placement"><p><b>Right hand</b> Both chords · A3, D4, F4. Use thumb, middle and little finger.</p><p><b>Left hand</b> Play D3, then the D one octave lower (D2).</p></div>
+<p id="count-help">Quarter note = 60. Hear two count-in clicks, then play one chord on each of the next two accented clicks, two seconds apart.</p>
+<div class="controls"><button class="primary" id="record" disabled>Record melody-led take</button><button id="leave-recall" hidden>Back to the exercise</button><button id="cancel" hidden>Cancel take</button></div>
+<p role="status" id="status">Checking the piano…</p>
+<section hidden id="listen"><h2>Which sounds melody-led?</h2><p>Listen for the high F in both chords. The takes play in shuffled order.</p>
+<div class="controls"><button id="replay">Play both again</button><button id="pick-a">I hear it in A</button><button id="pick-b">I hear it in B</button></div></section>
+<section hidden id="reveal"><h2>Your two takes</h2><p id="answer"></p><div id="balances"></div><p>MIDI velocity measures the strength of each keystroke on a scale of 1–127.</p>
+<div class="controls"><button id="save-a">Keep A as my reference</button><button id="save-b">Keep B as my reference</button><button id="again">New pair</button></div></section>
+<section hidden id="comparison"><h2>Your recreation</h2><p id="difference"></p><div class="controls"><button id="compare">Hear reference, then recreation</button><button id="back">Back to the exercise</button></div></section>
+</section><aside><h2>Your reference</h2><p id="reference">Save the version you like after listening to both takes.</p><div class="controls"><button id="recall" hidden>Recreate from memory</button><button id="hear-ref" hidden>Hear saved take</button></div></aside></div>
+</main><script type="module" src="/voicing.js"></script></body></html>

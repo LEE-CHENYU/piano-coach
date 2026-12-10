@@ -27,7 +27,7 @@ iconutil -c icns "$work/icon.iconset" -o "$res/PianoCoach.icns"
 swiftc -swift-version 5 -parse-as-library -O -target "$(uname -m)-apple-macos14.0" macos/PianoCoach.swift -o "$bin/PianoCoach"
 # Only these static files travel with the executable. Player state is read from Application Support.
 data=()
-for file in plan-summary.js next.js next.css next.html alignment.js camo-light.js curriculum.js fingering.js history.js learn.js lesson.js \
+for file in voicing.html voicing.css voicing.js voicing-score.js plan-summary.js next.js next.css next.html alignment.js camo-light.js curriculum.js fingering.js history.js learn.js lesson.js \
     performance-score.js performance.js practice-log.js profile.js scene.js take-analysis.js take-recorder.js three.module.js \
     learn.css lesson.css performance.css profile.css learn.html history.html performance.html profile.html passacaglia.html camo_light.applescript; do
     data+=(--add-data "$PWD/$file:.")
@@ -36,7 +36,7 @@ for file in assets/right-hand.glb assets/HAND-LICENSE.txt assets/vexflow.js asse
     data+=(--add-data "$PWD/$file:$(dirname "$file")")
 done
 data+=(--add-data "$PWD/assets/three:assets/three")
-for piece in sarabande fur-elise ave-maria moonlight; do
+for piece in sarabande fur-elise ave-maria moonlight chopin-prelude-e-minor; do
     data+=(--add-data "$PWD/assets/repertoire/$piece:assets/repertoire/$piece")
 done
 "$BUILD_PYTHON" -m PyInstaller --noconfirm --onedir --name piano-service --copy-metadata python-rtmidi \

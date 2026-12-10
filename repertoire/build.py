@@ -15,6 +15,7 @@ import xml.etree.ElementTree as ET
 import cairosvg
 from PIL import Image
 import verovio
+from chopin import prelude
 from editions import CATALOG, sarabande, ave_maria, fur_elise, moonlight
 
 ROOT = Path(__file__).resolve().parents[1] / 'assets/repertoire'
@@ -176,7 +177,7 @@ def main():
     engraver.setOptions(dict(pageHeight=1000,pageWidth=2400,adjustPageHeight=True,adjustPageWidth=True,
         scale=55,header='none',footer='none',breaks='none',pageMarginTop=12,pageMarginBottom=14,
         pageMarginLeft=45,pageMarginRight=18,spacingStaff=7))
-    editions=[sarabande,ave_maria,fur_elise,lambda:moonlight(sys.argv[1])]
+    editions=[sarabande,ave_maria,fur_elise,lambda:moonlight(sys.argv[1]),prelude]
     catalog=[]
     for spec,edition in zip(CATALOG,editions):
         slug,title,composer,key,scope,meter,sig,bpm,sections,source=spec

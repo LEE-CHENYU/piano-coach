@@ -13,6 +13,7 @@ import subprocess
 
 import practice_history as archive
 import history_web
+import voicing_reference
 archive.setup()
 from performance_ai import analyze, REPERTOIRE, SCORE_DIRS
 from coach_library import LOCAL, PROFILE, read_profile
@@ -38,6 +39,10 @@ assets.update({
     "/assets/vexflow.js": ("assets/vexflow.js", "text/javascript"),
 })
 profile_assets = {
+    "/voicing": ("voicing.html", "text/html; charset=utf-8"),
+    "/voicing.js": ("voicing.js", "text/javascript"),
+    "/voicing-score.js": ("voicing-score.js", "text/javascript"),
+    "/voicing.css": ("voicing.css", "text/css"),
     "/plan-summary.js": ("plan-summary.js","text/javascript"),
     "/next": ("next.html","text/html; charset=utf-8"),
     "/next.js": ("next.js","text/javascript"),
@@ -116,9 +121,16 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):pass
 
     def do_POST(self):
-        if not self.local() or self.path not in ("/camo-light","/analyze-take","/history-events","/history-camera","/history-pulse"):return self.send_error(404)
+        if not self.local() or self.path not in ("/voicing-reference","/camo-light","/analyze-take","/history-events","/history-camera","/history-pulse"):return self.send_error(404)
         if self.headers.get("Origin")!="http://"+self.headers["Host"] or self.headers.get_content_type()!="application/json":
             return self.send_error(403)
+        if self.path=="/voicing-reference":
+            try:
+                size=int(self.headers.get("Content-Length",0))
+                if not 0<size<=4096:raise ValueError()
+                result=voicing_reference.save(json.loads(self.rfile.read(size)))
+            except (ValueError,TypeError,KeyError,AttributeError):return self.send_error(400)
+            return self.respond(json.dumps(result).encode(),"application/json")
         if self.path=="/history-pulse":
             if self.headers.get("Content-Length","0") not in ("0","2"):return self.send_error(400)
             (archive.ROOT/"active-practice").touch(mode=0o600)
@@ -159,9 +171,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path=urlsplit(self.path).path
-        if path in ("/coach-health", "/profile/baseline.json", "/assets/repertoire/catalog.json"):
+        if path in ("/voicing-reference", "/coach-health", "/profile/baseline.json", "/assets/repertoire/catalog.json"):
             if not self.local():return self.send_error(404)
-            if path == "/coach-health":data = {"app": "piano-coach", "protocol": 1, "features": ["next-practice"]}
+            if path == "/coach-health":data = {"app": "piano-coach", "protocol": 1, "features": ["next-practice", "voicing"]}
+            elif path == "/voicing-reference":data = voicing_reference.latest()
             elif path == "/profile/baseline.json":data = read_profile()
             else:data = list(REPERTOIRE.values())
             return self.respond(json.dumps(data).encode(), "application/json")

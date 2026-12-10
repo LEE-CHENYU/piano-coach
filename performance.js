@@ -13,6 +13,7 @@ async function init(){
     const pieceId=location.pathname.split('/')[2]||(catalog.some(p=>p.id==='passacaglia')?'passacaglia':catalog[0]?.id);
     const piece=catalog.find(p=>p.id===pieceId);
     if(!piece)throw Error('This piece could not be found.');
+    el('voicingLink').hidden=piece.id!=='sarabande';
     const legacy=piece.id==='passacaglia';
     document.body.classList.toggle('written-score',!legacy);
     const base=legacy?'/assets/passacaglia/':'/assets/repertoire/'+piece.id+'/';

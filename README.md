@@ -16,9 +16,13 @@ The app includes its own Python and USB MIDI service. It starts that service on 
 
 1. Open **Practice → Repertoire** and choose **Sarabande**, **One bar**, **Bar 1**, **Right hand**. Look for A below middle C, D just above it and F above D. Place your thumb, middle finger and little finger there.
 2. Play each indicated chord on a USB MIDI piano. You can also use **Hear this step** and **Next step** without a keyboard. **Auto-continue** advances after the last target in the current bar.
-3. Open **Practice History** after the take. The profile shows the latest played attempts for Handel's Sarabande and Beethoven's Für Elise. A fresh installation opens with a starter plan. Its forecasts assume 25 minutes of Handel and 20 minutes of Beethoven, six days a week. The bundled library also includes Schubert's Ave Maria and the first movement of Beethoven's Moonlight Sonata.
+3. Open **Practice History** after the take. The profile shows the latest played attempts for Handel's Sarabande and Beethoven's Für Elise. A fresh installation opens with a starter plan. Its forecasts assume 25 minutes of Handel and 20 minutes of Beethoven, six days a week. The bundled library also includes Schubert's Ave Maria, the first movement of Beethoven's Moonlight Sonata and Chopin's Prelude in E minor, Op. 28 No. 4. In the Chopin prelude, unit 1 is the right-hand pickup (B3 to B4), followed by the 25 numbered measures. The practice edition writes out the grace notes and turn.
 
 The default MIDI input is an Alesis Recital Pro. To select another device when starting from Terminal, set PIANO_MIDI_DEVICE to part of its CoreMIDI port name. The variable applies to the process running the local service. Quit an existing coach service before changing its input.
+
+## Play it two ways
+
+Open **Practice → Play It Two Ways** (⌘6), or follow the link from Sarabande. Play the first two chords twice at the same slow tempo. Bring out the top F on one take and the bass D on the other. Listen to the shuffled takes before revealing the per-note MIDI velocities. Save your preferred take on this Mac and recreate it from memory a week later. The reference and MIDI journal are shared by the app and its local browser page.
 
 ## Next practice
 
@@ -44,7 +48,7 @@ In the second terminal, run `.venv/bin/python camo_feed.py`. Use Camera setup to
 
 ## Local storage
 
-The journal, camera clips, optional assessment and additional score editions live in `~/Library/Application Support/Piano Coach/`. Set PIANO_HISTORY_DIR to use an isolated data folder. A local assessment can supply `profile/baseline.json` and `profile/forecast.pdf`. Additional local editions use `editions/catalog.json` and `editions/<id>/score.json` plus the corresponding bar images. The public bundle contains the four study editions listed above. Practice History can export the recorded events for a session.
+The journal, camera clips, optional assessment and additional score editions live in `~/Library/Application Support/Piano Coach/`. Set PIANO_HISTORY_DIR to use an isolated data folder. A local assessment can supply `profile/baseline.json` and `profile/forecast.pdf`. Additional local editions use `editions/catalog.json` and `editions/<id>/score.json` plus the corresponding bar images. The public bundle contains the five study editions listed above. Practice History can export the recorded events for a session.
 
 ## Build or run from source
 

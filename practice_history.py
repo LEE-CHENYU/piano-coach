@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS journal(run TEXT, n INTEGER, at REAL, kind TEXT, data
 CREATE INDEX IF NOT EXISTS journal_kind_time ON journal(kind,at);
 CREATE TABLE IF NOT EXISTS outcomes(run TEXT PRIMARY KEY, skill TEXT, at REAL, metrics TEXT);
 CREATE INDEX IF NOT EXISTS outcomes_skill ON outcomes(skill,at DESC);
+CREATE TABLE IF NOT EXISTS voicing_reference(id TEXT PRIMARY KEY, saved INTEGER, intent TEXT, notes TEXT);
 CREATE TABLE IF NOT EXISTS health(source TEXT PRIMARY KEY, at REAL, message TEXT);
 """
 

@@ -102,5 +102,42 @@
     ],
     "count": 69,
     "source": "https://github.com/DCMLab/beethoven_piano_sonatas/blob/main/MS3/14-1.mscx"
+  },
+  {
+    "id": "chopin-prelude-e-minor",
+    "title": "Prelude in E minor",
+    "composer": "Frédéric Chopin",
+    "key": "E minor · Op. 28 No. 4",
+    "scope": "Pickup and 25 bars",
+    "meter": "2/2",
+    "bpm": 48,
+    "sections": [
+      [
+        1,
+        "Pickup"
+      ],
+      [
+        2,
+        "Opening phrase"
+      ],
+      [
+        10,
+        "Melody unfolds"
+      ],
+      [
+        14,
+        "Opening returns"
+      ],
+      [
+        17,
+        "Stretto"
+      ],
+      [
+        24,
+        "Closing cadence"
+      ]
+    ],
+    "count": 26,
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=921"
   }
 ]
