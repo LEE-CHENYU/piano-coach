@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Learning path · Piano coach</title><link rel="stylesheet" href="/lesson.css"><link rel="stylesheet" href="/learn.css">
+<script defer src="/assets/vexflow.js"></script></head><body><main>
+<header class="mast"><span class="brand"><i aria-hidden="true"></i>Piano coach</span><a href="/profile">Profile</a><a href="/perform/sarabande#one-bar/1/right">Practice repertoire</a><a href="/">Chord-root study</a><span id="midi">Checking MIDI…</span></header>
+<section class="heading"><div><p class="composer" id="eyebrow"></p><h1 id="title"></h1></div><label>Learning path <select id="path"></select></label></section>
+<div class="pathgrid"><section class="reader">
+<div class="row"><h2 id="displayTitle"></h2><span id="phase"></span></div>
+<div id="notation" role="img" aria-label="Treble clef phrase"></div><div id="sequence" aria-label="Phrase"></div>
+<p id="instruction"></p><p id="nextnote" aria-live="polite"></p>
+<div class="buttons"><button class="primary" id="practice">Practice with hints</button><button id="check">Try a check</button><button id="listen">Hear phrase</button><button hidden id="finish">Finish take</button><button hidden id="cancel">Stop</button><button hidden class="primary" id="advance">Continue</button></div>
+<section id="takeReview" aria-live="polite"><h2 hidden id="reviewTitle">Take review</h2><p id="feedback" role="status"></p><p id="handReview" hidden></p><p id="nextTry" hidden></p></section></section>
+<aside><h2 id="progress"></h2><p id="goal"></p><p id="criterion"></p><p id="overall"></p></aside></div>
+<details id="visual" open><summary>Hand placement</summary><div class="placement" id="placement"></div><div id="stage"><canvas aria-label="Demonstration hand on the target key"></canvas><span id="modelState">Loading hand model…</span></div></details>
+<details id="camera"><summary>Camera setup</summary></details>
+<details><summary>Camera flashlight</summary><camo-light></camo-light></details><script type="module" src="/camo-light.js"></script><footer><a data-log-status href="/progress">Practice history</a><span>Right-hand foundations · middle C to C5</span><span>Progress saved in this browser</span></footer></main>
+<script src="/learn.js" type="module"></script></body></html>

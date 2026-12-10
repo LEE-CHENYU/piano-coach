@@ -1,0 +1,106 @@
+[
+  {
+    "id": "sarabande",
+    "title": "Sarabande",
+    "composer": "George Frideric Handel",
+    "key": "D minor · HWV 437",
+    "scope": "Complete 16-bar theme",
+    "meter": "3/2",
+    "bpm": 72,
+    "sections": [
+      [
+        1,
+        "Opening phrase"
+      ],
+      [
+        5,
+        "Answer"
+      ],
+      [
+        9,
+        "Theme returns"
+      ],
+      [
+        13,
+        "Final cadence"
+      ]
+    ],
+    "count": 16,
+    "source": "https://www.mfiles.co.uk/scores/handel-suite-in-dm-sarabande.htm"
+  },
+  {
+    "id": "ave-maria",
+    "title": "Ave Maria",
+    "composer": "Franz Schubert",
+    "key": "B-flat major · D 839",
+    "scope": "Four-bar vocal theme study",
+    "meter": "4/4",
+    "bpm": 54,
+    "sections": [
+      [
+        1,
+        "Vocal entrance"
+      ]
+    ],
+    "count": 4,
+    "source": "https://www.mutopiaproject.org/ftp/SchubertF/D839/SchubertF-D839_AveMaria/SchubertF-D839_AveMaria.ly"
+  },
+  {
+    "id": "fur-elise",
+    "title": "Für Elise",
+    "composer": "Ludwig van Beethoven",
+    "key": "A minor · WoO 59",
+    "scope": "Opening theme with pickup",
+    "meter": "3/8",
+    "bpm": 54,
+    "sections": [
+      [
+        1,
+        "Pickup"
+      ],
+      [
+        2,
+        "Opening theme"
+      ],
+      [
+        6,
+        "Return"
+      ]
+    ],
+    "count": 9,
+    "source": "https://www.mutopiaproject.org/ftp/BeethovenLv/WoO59/fur_Elise_WoO59/fur_Elise_WoO59.ly"
+  },
+  {
+    "id": "moonlight",
+    "title": "Moonlight Sonata",
+    "composer": "Ludwig van Beethoven",
+    "key": "C-sharp minor · Op. 27 No. 2",
+    "scope": "Complete first movement",
+    "meter": "2/2",
+    "bpm": 52,
+    "sections": [
+      [
+        1,
+        "Introduction"
+      ],
+      [
+        5,
+        "Melody enters"
+      ],
+      [
+        23,
+        "Middle section"
+      ],
+      [
+        42,
+        "Return"
+      ],
+      [
+        60,
+        "Closing passage"
+      ]
+    ],
+    "count": 69,
+    "source": "https://github.com/DCMLab/beethoven_piano_sonatas/blob/main/MS3/14-1.mscx"
+  }
+]

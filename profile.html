@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17191b"><link rel="icon" href="data:,">
+<title>Your practice profile · Piano coach</title>
+<link rel="stylesheet" href="/lesson.css"><link rel="stylesheet" href="/profile.css">
+</head><body><main class="profile">
+<header class="mast"><span class="brand"><i aria-hidden="true"></i>Piano coach</span>
+<nav aria-label="Piano coach"><a aria-current="page" href="/profile">Profile</a><a href="/progress">Practice history</a><a href="/learn">Learning path</a><a href="/perform/sarabande#one-bar/1/right">Repertoire</a></nav></header>
+<section class="introduction"><div><h1>Your practice profile</h1><p class="level"><strong>Starter practice plan</strong> <span>Begin with one bar and one hand.</span></p></div>
+<a class="report-link" hidden href="/profile/forecast.pdf" download="Piano practice profile and forecast.pdf">Download full profile <span>PDF</span></a></section>
+<div class="summary"><p>Play a bar of each piece to start your practice history. The forecasts below assume the suggested weekly schedule.</p><p><strong>45 min × 6 days</strong><span>25 minutes of Handel and 20 of Beethoven per session</span></p></div>
+<div id="loading" role="status">Loading your assessment…</div>
+<noscript>Enable JavaScript for the interactive profile.</noscript>
+<div id="content" hidden>
+<div class="pieces" role="group" aria-label="Choose a piece"><button type="button" data-piece="sarabande" aria-pressed="true">Handel <b>Sarabande</b></button><button type="button" data-piece="fur-elise" aria-pressed="false">Beethoven <b>Für Elise</b></button></div>
+<div class="spread">
+<section class="curve"><div class="curve-head"><div><h2 id="curve-title">Improvement forecast</h2><p id="curve-sub"></p></div>
+<label class="view-control">View <select id="chart-type"><option value="forecast">Forecast</option><option value="observed">Measured practice</option></select></label></div>
+<div class="estimate"><strong id="estimate"></strong><span id="estimate-caption"></span></div>
+<figure><canvas id="chart" role="img" aria-describedby="chart-readout"></canvas>
+<figcaption id="chart-legend"></figcaption></figure>
+<div class="chart-controls"><label id="point-label" for="point"></label><input id="point" type="range" min="1" max="6" value="1"><output id="chart-readout" for="point"></output></div>
+<details class="data-details"><summary>Chart values and interpretation</summary><div class="table-wrap"><table id="chart-data"></table></div><p id="chart-method"></p></details>
+</section>
+<aside class="at-piano"><h2 id="piece-title"></h2><p id="piece-edition"></p><figure class="score"><img id="score" alt=""><figcaption id="score-caption"></figcaption></figure>
+<h3 id="focus-title"></h3><p id="focus"></p><div class="actions-profile"><a class="launch" id="practice">Practice this bar</a><a id="record-link">Open performance &amp; recording</a></div>
+<details class="data-details"><summary>What to practise next</summary><div id="next-targets"></div></details></aside></div>
+<section class="evidence"><div class="section-head"><div><h2>Your measured baseline</h2><p>Local hands-separate assessment</p></div></div>
+<div class="evidence-layout"><div class="table-wrap"><table><caption class="sr">Measured baseline for the selected piece</caption><thead><tr><th>Hand</th><th>Played attempts</th><th>Clean takes</th><th>First-try steps</th><th>Camera coverage</th></tr></thead><tbody id="evidence-rows"></tbody></table></div>
+<p id="evidence-note"></p></div>
+<details class="data-details"><summary>Bar-by-bar results</summary><p>Off-target presses on the first and latest completed attempts with every step played, without a signal gap or manual skip. Choose a bar to practise it.</p>
+<div class="table-wrap"><table><thead><tr><th id="bar-unit">Bar</th><th>Right hand</th><th>Left hand</th></tr></thead><tbody id="bar-results"></tbody></table></div></details>
+<details class="data-details"><summary>How to read the measures</summary><p>A clean take completes every step with no off-target presses, skips, reference sounds, or logged gaps. First-try steps count targets found without an off-target press in completed, gap-free, unskipped attempts. Camera coverage counts attack groups with three clear frames in the preceding quarter second. It cannot identify the finger that pressed a key.</p></details></section>
+<section class="new-takes"><div class="section-head"><div><h2>Recent practice</h2><p>The eight most recent played attempts for the selected piece.</p></div><button type="button" id="refresh">Refresh takes</button></div>
+<p id="recent-status" role="status"></p><div id="recent-wrap" class="table-wrap" hidden><table><thead><tr><th>Played</th><th>Exercise</th><th>Result</th><th>Baseline comparison</th></tr></thead><tbody id="recent"></tbody></table></div><a href="/progress">Open practice history</a></section>
+<div class="lower"><section class="routine"><h2>First six practice sessions</h2><p id="routine-allocation"></p>
+<label class="session-control">Session <select id="session"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<p id="session-task" aria-live="polite"></p><dl id="routine-steps"></dl></section>
+<section class="finish"><h2>What counts as finished?</h2><p id="finish-criteria"></p>
+<div class="table-wrap"><table><thead><tr><th>Milestone</th><th>Piece hours</th><th>Practice weeks</th></tr></thead><tbody id="milestones"></tbody></table></div>
+<details class="data-details"><summary>How the forecast changes</summary><p id="schedule-scenarios"></p><p>After six sessions, compare two takes from different days, each played before warming up. If both exceed the week’s target at the test tempo, use the faster estimate. After twelve sessions, if both are below the slower target, spend more time on the first join where you stop. Repeat a test affected by signal loss.</p></details></section></div>
+</div><footer><span>Practice history is saved on this Mac</span><a href="/progress">Practice history</a></footer></main>
+<script type="module" src="/profile.js"></script></body></html>

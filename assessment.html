@@ -1,0 +1,33 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Handel · Piano assessment</title>
+<style>body{color:#282921;background:#f7f5ed;max-width:800px;margin:4vh auto;padding:0 20px;font:18px/1.5 system-ui}h1{font:normal clamp(30px,5vw,52px) Georgia;margin:.1em 0}h2{font-size:1em}button{background:#214c40;color:white;border:0;border-radius:6px;padding:12px 18px;font:inherit;cursor:pointer}button:disabled{opacity:.5}section{display:flex;flex-wrap:wrap;gap:12px}article{background:#e8ebdf;border-radius:8px;padding:10px 14px}small{display:block}img{width:min(100%,480px);border-radius:8px}a{color:#214c40}</style>
+<h1>See, the Conquering Hero Comes</h1><p>Handel · First-take assessment · Right hand in C major</p>
+<h2>Find your starting position</h2>
+<p>Look near the middle of the piano for a group of <strong>two black keys</strong>. The white key immediately to their left is <strong>middle C</strong>. Rest your right thumb there. Let each remaining finger rest lightly on the next white key to the right.</p>
+<svg viewBox="0 0 350 120" width="350" style="max-width:100%" role="img" aria-label="Five adjacent white keys from middle C to G, labeled thumb 1, index 2, middle 3, ring 4, little 5. Black keys above show the two-black-key landmark.">
+<rect x="1" y="1" width="348" height="115" rx="4" fill="#fffdf7" stroke="#43483d"/>
+<path d="M50 1v115M100 1v115M150 1v115M200 1v115M250 1v115M300 1v115" stroke="#43483d"/>
+<path d="M50 1v57M100 1v57M200 1v57M250 1v57M300 1v57" stroke="#252921" stroke-width="24"/>
+<g fill="#214c40" text-anchor="middle" font-family="system-ui" font-weight="bold" font-size="22"><text x="25" y="85">1</text><text x="75" y="85">2</text><text x="125" y="85">3</text><text x="175" y="85">4</text><text x="225" y="85">5</text></g>
+<g text-anchor="middle" font-family="system-ui" font-size="12"><text x="25" y="105">C</text><text x="75" y="105">D</text><text x="125" y="105">E</text><text x="175" y="105">F</text><text x="225" y="105">G</text></g></svg>
+<p><strong>1</strong> thumb · <strong>2</strong> index · <strong>3</strong> middle · <strong>4</strong> ring · <strong>5</strong> little finger</p>
+<h2>Play by finger number</h2>
+<p>Keep your hand in that spot, fingers gently curved. Before starting, try <strong>5 → 3 → 4</strong>: little finger, middle finger, ring finger. Press one key at a time. When ready, start the take and play the four groups below.</p>
+<section><article><b>5　3　4</b><small>G　E　F</small><small>2　1½　½ beats</small></article><article><b>5　1</b><small>G　C</small><small>2　2 beats</small></article><article><b>2　3　4　5　4　3</b><small>D　E　F　G　F　E</small><small>½　½　½　½　1　1 beats</small></article><article><b>2</b><small>D</small><small>4 beats</small></article></section>
+<p><button id="action" disabled>Start take</button></p><p id="message" role=status></p>
+<details><summary>Hand camera</summary><img id="cam" alt="Live Camo hand overlay"></details>
+<p><small>Opening four bars, transposed from G major; grace note omitted. <a href="https://www.village-music-project.org.uk/?page_id=576">Miller manuscript, tune 58</a></small></p>
+<script>
+const action=document.querySelector('#action'), message=document.querySelector('#message');
+const spell=n=>['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][n%12]+(Math.floor(n/12)-1);
+let active=false;
+async function refresh(){
+ const s=await (await fetch('/state')).json(); active=s.active;
+ action.textContent=active?'Finish take':s.result?'Start another take':'Start take';action.disabled=false;
+ if(active){message.textContent='Listening · '+s.count+' notes received';return}
+ if(!s.result){message.textContent='Ready for your first take.';return}
+ const r=s.result;
+ message.textContent=(r.edits===0?'All 12 pitches in order.':r.edits+' pitch edits from the phrase (missed, extra, or changed notes).')+' You played: '+r.played.map(spell).join(' ')+'. '+(r.bpm?'Estimated pulse '+r.bpm+' BPM. '+r.within+'/11 note spacings within 25% of the written rhythm at your pace.':'');
+}
+action.onclick=async()=>{action.disabled=true;await fetch(active?'/finish':'/start',{method:'POST'});await refresh()};
+setInterval(()=>{refresh().catch(()=>{action.disabled=true;message.textContent='Assessment connection lost.'});if(document.querySelector('details').open)cam.src='http://127.0.0.1:8849/frame?t='+Date.now()},350);refresh();
+</script>

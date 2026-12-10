@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Passacaglia · Piano coach</title><link rel="stylesheet" href="/lesson.css">
+</head><body><main>
+<header class="mast"><span class="brand"><i aria-hidden="true"></i>Piano coach</span><a href="/perform/sarabande#one-bar/1/right" style="color:inherit">Start Sarabande</a><a href="/perform" style="color:inherit">Full performance &amp; recording ↗</a><a href="/learn" style="color:inherit">Learning path</a><span id="midi" role="status">Connecting to MIDI…</span></header>
+<section class="heading"><div><p class="composer">George Frideric Handel</p><h1>Passacaglia</h1></div>
+<div class="heading-end">A minor <b> / </b> Right hand <b> / </b> Chord roots</div></section>
+<div class="workspace">
+<section class="instrument" aria-label="Interactive fingering demonstration">
+<div class="stagebar"><span>Hand position</span><button id="angles" type="button">View from above</button></div>
+<div id="stage"><canvas aria-label="3D piano keyboard and right hand"></canvas><span id="modelState" role="status">Loading hand model…</span></div>
+<div class="placement" id="placement"></div><div class="stagefoot"><p id="cue" aria-live="polite"></p><span>Middle C = key 1</span></div>
+</section>
+<section class="lesson" aria-label="Lesson controls">
+<div class="row"><label for="length">Phrase</label><select id="length"><option value="4">First four notes</option><option value="8">Eight-note loop</option></select></div>
+<div id="strip" aria-label="Numbered key sequence"></div>
+<p class="hint">Count the white keys from middle C. The blue marker shows which key to press.</p>
+<div class="actions"><button id="assess" class="primary">Start assessment <span aria-hidden="true">↗</span></button><button id="learn">Guided practice</button><button id="demo">Hear &amp; watch</button><button id="stop" hidden>Finish</button></div>
+<div class="row tempo"><label for="tempo">Demo tempo</label><select id="tempo"><option value="45">45 BPM</option><option value="60" selected>60 BPM</option><option value="80">80 BPM</option></select></div>
+<p id="feedback" role="status"></p>
+<section class="gesture-card" aria-label="Live gesture coach"><h2>Live gesture coach</h2><p role="status">Connecting to Camo…</p><button type="button">View camera</button></section>
+</section></div>
+<details><summary>Live hand camera</summary><img id="cam" alt="Live Camo hand overlay"><p id="camstate"></p></details>
+<details><summary>Camera flashlight</summary><camo-light></camo-light></details><script type="module" src="/camo-light.js"></script><footer><a href="/profile">Profile</a><a data-log-status href="/progress">Practice history</a><span>Passacaglia · A-minor piano arrangement</span><a href="https://musescore.org/sites/musescore.org/files/2025-04/Handel%2C%20Halvorsen%20-%20Passacaglia.pdf">View score ↗</a></footer>
+</main><script type="module" src="/lesson.js"></script></body></html>

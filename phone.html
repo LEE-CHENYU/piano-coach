@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Piano camera</title>
+<style>body{color-scheme:dark;background:#17191b;color:#eee;max-width:40em;margin:2em auto;padding:1em;font:16px system-ui}video{display:block;width:100%;margin:1em 0}button{font:inherit;padding:.5em 1em}</style>
+<h1>Piano camera</h1><button id="toggle">Start camera</button><video autoplay playsinline muted></video><p role="status"></p>
+<script>
+const button=document.querySelector('button'),video=document.querySelector('video'),statusLine=document.querySelector('[role=status]');
+const frame=document.createElement('canvas'),context=frame.getContext('2d');let media=null;
+button.onclick=async()=>{
+ if(media){media.getTracks().forEach(t=>t.stop());media=null;button.textContent='Start camera';return;}
+ button.disabled=true;
+ try{
+  media=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+  video.srcObject=media;await video.play();button.textContent='Stop camera';button.disabled=false;
+  const active=media;frame.width=640;frame.height=Math.round(640*video.videoHeight/video.videoWidth);
+  while(media===active){
+    context.drawImage(video,0,0,frame.width,frame.height);
+    const blob=await new Promise(ok=>frame.toBlob(ok,'image/jpeg',.8));
+    const response=await fetch('/live/'+location.pathname.split('/').pop()+'/frame',{method:'POST',body:blob});
+    if(!response.ok)throw Error('The coach did not receive the frame.');
+    statusLine.textContent='Camera connected';await new Promise(ok=>setTimeout(ok,1000/(Number(response.headers.get('X-Capture-FPS'))||4)));
+  }
+ }catch(e){statusLine.textContent=e.message;if(media)media.getTracks().forEach(t=>t.stop());media=null;button.textContent='Start camera';}
+ finally{button.disabled=false;}
+};
+</script></html>
